@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Elizabeth 💞</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #b30059;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 400px;
+    }
+    h1 { font-size: 28px; }
+    p { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="content">
+  <h1>💞 Para Elizabeth 💞</h1>
+  <p id="timer"></p>
+</div>
+
+<script>
+  const targetDate = new Date("2026-02-14T00:00:00").getTime();
+
+  const x = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("content").innerHTML = `
+        <h1>🥺💘</h1>
+        <p>
+          No podía ser algo simple…<br><br>
+          Elizabeth,<br>
+          ¿te gustaría ser mi San Valentín? 💞
+        </p>
+      `;
+    } else {
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / 1000 / 60) % 60);
+      document.getElementById("timer").innerHTML =
+        `Faltan ${days} días, ${hours} horas y ${minutes} minutos 💕`;
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
